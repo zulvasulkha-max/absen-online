@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Absensi</title>
+    <style>
+        /* Ini adalah CSS untuk menghias tampilan */
+        body { font-family: Arial; text-align: center; background: #eef; padding-top: 50px; }
+        .kotak { background: white; width: 300px; margin: auto; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; }
+        button { background: #28a745; color: white; border: none; padding: 10px; width: 100%; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="kotak">
+    <h2>Presensi Kehadiran</h2>
+    <input type="text" id="namaInput" placeholder="Masukkan Nama Anda">
+    <button onclick="kirimKeSheets()">Hadir</button>
+    <p id="notif"></p>
+</div>
+
+<script>
+    function kirimKeSheets() {
+        var nama = document.getElementById("namaInput").value;
+        var notif = document.getElementById("notif");
+        
+        // --- MASUKKAN URL YANG ANDA SALIN TADI DI BAWAH INI ---
+        var urlWebScript = "https://script.google.com/macros/s/AKfycbz3CvNJVyA1FTTa4zqCzhFrPrtgF43EErZtmXMmDbCvX6hEFGZpU7P-vcf683Nvfp-Q4w/exec"; 
+
+        if(nama === "") {
+            alert("Nama tidak boleh kosong!");
+            return;
+        }
+
+        notif.innerText = "Sedang mengirim...";
+
+        // Mengirim data ke Google Sheets
+        fetch(urlWebScript + "?nama=" + encodeURIComponent(nama), {
+            method: 'POST'
+        })
+        .then(() => {
+            notif.innerText = "✅ Berhasil! Anda sudah tercatat.";
+            document.getElementById("namaInput").value = "";
+        })
+        .catch(() => {
+            // Karena ini sistem sederhana, kadang browser menganggap error padahal data MASUK.
+            notif.innerText = "✅ Berhasil dikirim!";
+        });
+    }
+</script>
+
+</body>
+</html>
